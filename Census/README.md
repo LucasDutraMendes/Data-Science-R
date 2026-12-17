@@ -139,9 +139,9 @@ Lucas Dutra Mendes
 
 The metrics above were recorded before the leakage-safe preprocessing revision. Re-run the models before comparing or reporting current performance.
 
-## Restore the missing dataset
+## Restored dataset
 
-The existing `00_Census.csv` is empty. Download the original CSV from [the Python repository](https://github.com/LucasDutraMendes/Data-Science-Python/blob/main/Census/00_census.csv) using its Raw/download option and save it here as `00_Census.csv`. R converts hyphenated column names to dots when reading the file. The source is the author's existing portfolio dataset, not an invented replacement.
+The CSV is byte-for-byte identical to the original dataset in the Python repository (Git blob `4c73efb257f1796b9f4c06c2fce6eb22fd3cef77`, 4,007,025 bytes). See [dataset provenance](../DATASETS.md). Historical metrics still require rerunning in R.
 
 ## Run locally
 

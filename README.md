@@ -4,7 +4,7 @@ Applied statistics and machine learning portfolio in R, with data exploration, r
 
 ## Selected project
 
-[Life Expectancy Capstone](Life-Expectancy-Capstone/) — postgraduate statistical modeling study using data from 44 cities. Includes data wrangling, OLS, Box-Cox, diagnostic tests, principal component analysis and principal component regression. The analysis documents associations, not causation, and is limited by the small, selected sample.
+[Life Expectancy Capstone](Life-Expectancy-Capstone/) — USP/ESALQ postgraduate statistical modeling study using data from 44 cities. Includes data wrangling, OLS, Box-Cox, diagnostic tests, principal component analysis and principal component regression. The analysis documents associations, not causation, and is limited by the small, selected sample.
 
 ## Projects
 
@@ -29,11 +29,11 @@ Rscript run_project.R Advertising
 
 The setup script installs the documented package set into a local renv environment and snapshots resolved versions. Review and commit a validated lockfile separately if desired. A prevalidated lockfile is not supplied. Some visualization packages may require system libraries or an interactive R session.
 
-Run each numbered script in order in the same R session; the project runner establishes the project working directory and shares objects across scripts. Scripts no longer install packages implicitly. Census requires restoring its dataset (see [instructions](Census/README.md)).
+Run each numbered script in order in the same R session; the project runner establishes the project working directory and shares objects across scripts. Scripts no longer install packages implicitly. The Census dataset is restored from the exact file in the Python portfolio. Automated R checks parse all scripts, verify dataset integrity and run the Census and Credit classification projects. Execution status is available in Actions; no new R metrics are claimed until the runs complete.
 
 ## Validation and data scope
 
-Metrics in the original project documentation are historical, not newly reproduced benchmarks. Census and Credit-Data now fit scaling (and credit imputation) using training rows only; their results need rerunning. Data provenance and redistribution terms must be checked before reuse. The models are educational and not validated for operational health, credit or personal decisions.
+Metrics in the original project documentation are historical, not newly reproduced benchmarks. Census and Credit-Data now fit scaling (and credit imputation) using training rows only; their results need rerunning. See [dataset provenance and license status](DATASETS.md) before reuse. The models are educational and not validated for operational health, credit or personal decisions.
 
 ## Author
 

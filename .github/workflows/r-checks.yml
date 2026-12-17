@@ -1,0 +1,36 @@
+name: R checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-and-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+      - run: Rscript tests/check_projects.R
+  classification-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [Census, Credit-Data]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages(c("dplyr","caTools","e1071","caret","rpart","rpart.plot","randomForest"))'
+      - run: Rscript run_project.R ${{ matrix.project }}
+      - name: Record installed package versions
+        if: always()
+        run: Rscript -e 'write.csv(as.data.frame(installed.packages()[,c("Package","Version")]), "installed-packages.csv", row.names=FALSE)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: R-packages-${{ matrix.project }}
+          path: installed-packages.csv
