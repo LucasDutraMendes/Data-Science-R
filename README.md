@@ -33,7 +33,7 @@ Run each numbered script in order in the same R session; the project runner esta
 
 ## Validation and data scope
 
-[Census](Census/) and [Credit Data](Credit-Data/) have refreshed held-out classification results from completed GitHub Actions runs, using training-only preprocessing and correctly oriented confusion matrices. The remaining original statistical results are historical until each exploratory workflow is confirmed. See [dataset provenance and license status](DATASETS.md) before reuse. The models are educational and not validated for operational health, credit or personal decisions.
+[Census](Census/) and [Credit Data](Credit-Data/) have refreshed held-out classification results from completed GitHub Actions runs, using training-only preprocessing and correctly oriented confusion matrices. All seven projects completed the [17 December 2026 validation workflow](https://github.com/LucasDutraMendes/Data-Science-R/actions/runs/50142172755), including the static and dataset checks. This confirms end-to-end script execution in that environment, not independent validation of every statistical claim or published historical result. Exact installed package versions are available as separate workflow artifacts. See [dataset provenance and license status](DATASETS.md) before reuse. The models are educational and not validated for operational health, credit or personal decisions.
 
 ## Author
 
