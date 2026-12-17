@@ -3,11 +3,8 @@
 #                               UNTIL THE END OF THE STUDY                       #
 ##################################################################################
 
-packs <- c("dplyr","tidyverse","cluster","dendextend","factoextra","fpc",
-             "gridExtra","readxl",'readr',"plotly","ggrepel","fastDummies","knitr","kableExtra",
-             "splines","reshape2","PerformanceAnalytics","metan","correlation",
-             "see","ggraph","nortest","car","olsrr","jtools","ggstance",
-             "magick","cowplot","beepr","Rcpp","rgl","GGally")
+packs <- c("dplyr", "GGally", "PerformanceAnalytics", "correlation",
+           "see", "ggraph", "nortest", "car", "olsrr", "jtools", "huxtable")
 
 installer <- packs[!packs %in% rownames(installed.packages())]
 if (length(installer) > 0) {

@@ -2,9 +2,8 @@
 #                                 PACKAGES USED                                  #
 ##################################################################################
 
-packs <- c("plotly","tidyverse","knitr","kableExtra","car","rgl","gridExtra",
-           "PerformanceAnalytics","reshape2","rayshader","psych","pracma",
-           "polynom","rqPen","ggrepel","factoextra","sp","tmap","magick")
+packs <- c("plotly", "dplyr", "tibble", "ggplot2", "knitr", "kableExtra",
+           "reshape2", "psych", "factoextra", "correlation", "see", "ggraph")
 
 installer <- packs[!packs %in% rownames(installed.packages())]
 if (length(installer) > 0) {
@@ -38,8 +37,8 @@ DF_PCA_SCALE <- scale(DF_PCA_SCALE)
 rho <- cor(DF_PCA)
 
 #Bartlett's test that a correlation matrix is an identity matrix
-#p-value 1.283726e-88 - validates the usage of PCA model
-cortest.bartlett(R = rho)
+# Use the actual number of observations instead of the default sample size.
+cortest.bartlett(R = rho, n = nrow(DF_PCA))
 
 #KMO test
 KMO(r = rho)
@@ -140,8 +139,8 @@ DF_PCA["HealthyHabits"] <- F4$fator4
 
 shared_variance <- (afpc$sdev ^ 2/sum(afpc$sdev ^ 2))
 
-view(shared_variance)
-view(DF_PCA)
+print(shared_variance)
+if (interactive()) View(DF_PCA) else print(head(DF_PCA))
 
 cor(DF_PCA, use = "all.obs",
     method = "pearson")
