@@ -11,7 +11,7 @@ The analysis was developed in R and follows a statistical modeling workflow
 including data wrangling, multiple linear regression, Box-Cox transformation,
 model diagnostics, Principal Component Analysis (PCA), and Principal Component
 Regression (PCR). The dataset contains 44 cities ranked among those with the
-best healthy lifestyle indicators. :chatgpt-content-reference{index="0"}
+best healthy lifestyle indicators. 
 
 ## Dataset
 
@@ -42,12 +42,12 @@ Target variable:
 - Evaluate the assumptions of multiple linear regression.
 - Apply Box-Cox transformation to improve model assumptions.
 - Use PCA to address multicollinearity.
-- Apply PCR to identify the main factors associated with life expectancy. :chatgpt-content-reference{index="2"}
+- Apply PCR to identify the main factors associated with life expectancy. 
 
 ## Repository Structure
 
 ```text
-Life-Expectancy-Statistical-Modeling/
+Life-Expectancy-Capstone/
 │
 ├── 0-healthy lifestyle city 2021.csv
 ├── 1-Data Wrangling.R
@@ -155,3 +155,11 @@ statistical modeling of correlated variables.
 ## Author
 
 Lucas Dutra Mendes
+
+## Limitations
+
+The analysis is exploratory and restricted to the selected 44 cities; the variables include city- and country-level indicators. Associations do not establish causality, and the reported variance explained refers to predictors in PCA, not prediction accuracy. The two PDF reports are preserved as originally published.
+
+## Run locally
+
+Install packages with the root `setup.R`, then from the repository root run `Rscript run_project.R Life-Expectancy-Capstone`. The scripts retain their sequential exploratory workflow.

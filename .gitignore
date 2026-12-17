@@ -1,0 +1,9 @@
+.Rhistory
+.RData
+.Ruserdata/
+.Rproj.user/
+Rplots.pdf
+renv/library/
+renv/staging/
+renv/sandbox/
+.DS_Store

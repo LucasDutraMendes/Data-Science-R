@@ -15,7 +15,9 @@ packages <- c("e1071", "caret")
 installer <- packages[!packages %in% installed.packages()[, "Package"]]
 
 if (length(installer) > 0) {
-  install.packages(installer, dependencies = TRUE)}
+  stop("Missing packages: ", paste(installer, collapse = ", "),
+       ". Run setup.R from the repository root.")
+}
 
 invisible(lapply(packages, library, character.only = TRUE))
 
@@ -56,7 +58,7 @@ confusion_matrix
 confusionMatrix(confusion_matrix) # Accuracy: 0.8286
 
 #===============================================================================
-# Conclusion
+# Historical conclusion (before preprocessing correction; rerun for updated metrics)
 #===============================================================================
 
 # The Naive Bayes model achieved an accuracy of approximately 82.9%

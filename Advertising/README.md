@@ -47,7 +47,7 @@ Advertising/
 │   ├── Variance Inflation Factor (VIF)
 │   └── Breusch-Pagan
 │
-├── 02_BoxCox_Model_Comparison.R
+├── 02_OLS_BoxCox_Model.R
 │   ├── Box-Cox Transformation - Dependent Variable
 │   ├── Box-Cox Transformation - Independent Variables
 │   ├── Yeo-Johnson Transformation
@@ -79,3 +79,7 @@ Overall, the project demonstrates how regression analysis can be used to
 identify the advertising channels most relevant to Sales while also
 highlighting the importance of evaluating model assumptions before drawing
 conclusions from statistical results.
+
+## Run locally
+
+Install packages with the root `setup.R`, then from the repository root run `Rscript run_project.R Advertising`. The scripts retain their sequential exploratory workflow.

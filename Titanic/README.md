@@ -43,7 +43,7 @@ Predictors used in the final model include:
 ```text
 Titanic/
 │
-├── 01_Titanic_GLM_Model.R
+├── 01_Titanic_GLM.R
 │   ├── Data Cleaning
 │   ├── Missing Value Treatment
 │   ├── Categorical Variable Encoding
@@ -77,7 +77,7 @@ The final model was evaluated using a classification threshold analysis.
 Two approaches were used to determine the cutoff:
 
 - Sensitivity vs. Specificity analysis identified an approximate cutoff of **0.37**.
-- Maximization of training accuracy identified a cutoff of **0.59**, with a maximum in-sample accuracy of approximately **85.6%**. :chatgpt-content-reference{index="0"} :chatgpt-content-reference{index="1"}
+- Maximization of training accuracy identified a cutoff of **0.59**, with a maximum in-sample accuracy of approximately **85.6%**.  
 
 At the cutoff of **0.59**:
 
@@ -87,9 +87,9 @@ At the cutoff of **0.59**:
 At the cutoff of **0.37**:
 
 - Sensitivity: **78.7%**
-- Specificity: **78.9%** :chatgpt-content-reference{index="2"}
+- Specificity: **78.9%** 
 
-These metrics represent **in-sample performance** because the predictions were evaluated on the same observations used to fit the final model. :chatgpt-content-reference{index="3"}
+These metrics represent **in-sample performance** because the predictions were evaluated on the same observations used to fit the final model. 
 
 ## ROC Curve
 
@@ -97,13 +97,13 @@ The ROC curve was used to evaluate the model's discriminatory ability across dif
 
 The model achieved an **AUC of 0.899**, indicating good in-sample discriminatory ability.
 
-The corresponding **Gini coefficient was approximately 0.798**. :chatgpt-content-reference{index="4"}
+The corresponding **Gini coefficient was approximately 0.798**. 
 
 ## Variance Inflation Factor (VIF) and Tolerance
 
 Multicollinearity was evaluated using VIF and Tolerance.
 
-The model showed no evidence of problematic multicollinearity, with VIF values below 5 and tolerance values above 0.20. :chatgpt-content-reference{index="5"}
+The model showed no evidence of problematic multicollinearity, with VIF values below 5 and tolerance values above 0.20. 
 
 ## Hosmer-Lemeshow Goodness-of-Fit Test
 
@@ -113,7 +113,7 @@ The Hosmer-Lemeshow test resulted in:
 - Degrees of freedom: **8**
 - p-value: **6.774e-10**
 
-The result provides evidence of lack of fit, indicating that the predicted probabilities should be interpreted with caution. :chatgpt-content-reference{index="6"}
+The result provides evidence of lack of fit, indicating that the predicted probabilities should be interpreted with caution. 
 
 ## Individual Prediction
 
@@ -124,7 +124,7 @@ The final model was used to estimate survival probabilities for two hypothetical
 | Jack | 7.41% | Non-survivor |
 | Rose | 97.50% | Survivor |
 
-The classification threshold used for these predictions was **0.59**. :chatgpt-content-reference{index="7"}
+The classification threshold used for these predictions was **0.59**. 
 
 ## Conclusion
 
@@ -132,10 +132,14 @@ The analysis indicates that passenger class, sex, age, and number of siblings or
 
 Female passengers and passengers from higher classes were more likely to survive, while increasing age and the number of siblings or spouses aboard were associated with lower survival probability, holding the other variables constant.
 
-The model showed good in-sample discriminatory ability with an AUC of **0.899**, although the Hosmer-Lemeshow test indicated evidence of lack of fit. :chatgpt-content-reference{index="8"}
+The model showed good in-sample discriminatory ability with an AUC of **0.899**, although the Hosmer-Lemeshow test indicated evidence of lack of fit. 
 
-Sensitivity analysis showed that the direction and statistical significance of the main predictors remained consistent after excluding observations flagged by Cook's Distance, although some coefficient magnitudes changed. :chatgpt-content-reference{index="9"}
+Sensitivity analysis showed that the direction and statistical significance of the main predictors remained consistent after excluding observations flagged by Cook's Distance, although some coefficient magnitudes changed. 
 
 ## Author
 
 Lucas Dutra Mendes
+
+## Run locally
+
+Install packages with the root `setup.R`, then from the repository root run `Rscript run_project.R Titanic`. The scripts retain their sequential exploratory workflow.

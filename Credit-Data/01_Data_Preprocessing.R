@@ -15,7 +15,9 @@ packages <- c("dplyr", "caTools")
 installer <- packages[!packages %in% installed.packages()[, "Package"]]
 
 if (length(installer) > 0) {
-  install.packages(installer, dependencies = TRUE)}
+  stop("Missing packages: ", paste(installer, collapse = ", "),
+       ". Run setup.R from the repository root.")
+}
 
 invisible(lapply(packages, library, character.only = TRUE))
 
@@ -23,7 +25,7 @@ invisible(lapply(packages, library, character.only = TRUE))
 # Dataset Loading
 #===============================================================================
 
-base <- read.csv("credit_data.csv")
+base <- read.csv("00_Credit_Data.csv")
 
 head(base, n = 3)
 
@@ -37,59 +39,25 @@ glimpse(base)
 tail(base, n = 3)
 
 #===============================================================================
-# Data Wrangling
+# Data Wrangling and train/test split
 #===============================================================================
 
-# Remove the client ID because it is not used as a predictor.
 base$clientid <- NULL
-
-# Inspect negative age values.
-base[base$age < 0 & !is.na(base$age), ]
-
-# Calculate the mean age using only positive age values.
-mean_age <- mean(
-  base$age[base$age > 0],
-  na.rm = TRUE)
-
-mean_age
-
-# Replace negative age values with the mean age.
-base$age <- ifelse(
-  base$age < 0,
-  mean_age,
-  base$age)
-
-# Inspect remaining missing age values.
-base[is.na(base$age), ]
-
-# Replace missing age values with the mean age.
-base$age <- ifelse(
-  is.na(base$age),
-  mean(base$age, na.rm = TRUE),
-  base$age)
-
-# Standardize the predictor variables.
-base[, 1:3] <- scale(base[, 1:3])
-
-# Convert the target variable to a factor.
-base$default <- factor(
-  base$default,
-  levels = c(0, 1))
-
-#===============================================================================
-# Train/Test Split
-#===============================================================================
-
+base$age[!is.na(base$age) & base$age <= 0] <- NA
+base$default <- factor(base$default, levels = c(0, 1))
 set.seed(1)
+split_base <- sample.split(base$default, SplitRatio = 0.75)
+training_base <- subset(base, split_base == TRUE)
+test_base <- subset(base, split_base == FALSE)
 
-split_base <- sample.split(
-  base$default,
-  SplitRatio = 0.75)
-
-training_base <- subset(
-  base,
-  split_base == TRUE)
-
-test_base <- subset(
-  base,
-  split_base == FALSE)
+# Fit imputation and standardization on training data only.
+for (column in c("age", "income", "loan")) {
+  center <- mean(training_base[[column]], na.rm = TRUE)
+  if (!is.finite(center)) stop("No observed training values in ", column)
+  training_base[[column]][is.na(training_base[[column]])] <- center
+  test_base[[column]][is.na(test_base[[column]])] <- center
+  spread <- sd(training_base[[column]])
+  if (!is.finite(spread) || spread == 0) spread <- 1
+  training_base[[column]] <- (training_base[[column]] - center) / spread
+  test_base[[column]] <- (test_base[[column]] - center) / spread
+}

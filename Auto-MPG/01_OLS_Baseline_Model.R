@@ -17,14 +17,15 @@ packages <- c("tidyverse", "GGally", "PerformanceAnalytics", "correlation",
 installer <- packages[!packages %in% installed.packages()[, "Package"]]
 
 if (length(installer) > 0) {
-  install.packages(installer, dependencies = TRUE)
+  stop("Missing packages: ", paste(installer, collapse = ", "),
+       ". Run setup.R from the repository root.")
 }
 
 invisible(lapply(packages, library, character.only = TRUE))
 
 #------------------------------------------------------------------------------#
 
-df_auto_mpg <- read.csv("auto-mpg.csv")
+df_auto_mpg <- read.csv("00_Auto-MPG.csv")
 
 head(df_auto_mpg, n = 5)
 

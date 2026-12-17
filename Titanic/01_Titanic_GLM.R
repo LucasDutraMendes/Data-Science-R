@@ -18,14 +18,15 @@ Packages <- c(
 installer <- Packages[!Packages %in% installed.packages()[, "Package"]]
 
 if (length(installer) > 0) {
-  install.packages(installer, dependencies = TRUE)
+  stop("Missing packages: ", paste(installer, collapse = ", "),
+       ". Run setup.R from the repository root.")
 }
 
 invisible(lapply(Packages, library, character.only = TRUE))
 
 #------------------------------------------------------------------------------#
 
-df_titanic <- read_csv("titanic.csv")
+df_titanic <- read_csv("00_Titanic.csv")
 
 head(df_titanic, n = 5)
 
