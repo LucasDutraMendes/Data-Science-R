@@ -46,8 +46,8 @@ prediction
 #===============================================================================
 
 confusion_matrix <- table(
-  test_base[, 15],
-  prediction)
+  Prediction = factor(prediction, levels = levels(test_base[, 15])),
+  Reference = test_base[, 15])
 
 confusion_matrix
 
@@ -55,7 +55,7 @@ confusion_matrix
 # Model Evaluation
 #===============================================================================
 
-confusionMatrix(confusion_matrix) # Accuracy: 0.8286
+confusionMatrix(confusion_matrix, positive = "1")
 
 #===============================================================================
 # Historical conclusion (before preprocessing correction; rerun for updated metrics)

@@ -1,6 +1,6 @@
 # Life Expectancy Statistical Modeling
 
-Status ✅ Completed
+**USP/ESALQ postgraduate capstone — completed academic study.** Historical results; rerun pending.
 
 ## Description
 
@@ -34,6 +34,21 @@ Main variables include:
 Target variable:
 
 - `Life Expectancy`
+
+## Research question and methodology
+
+Which lifestyle-related indicators are associated with life expectancy in the selected cities? This explanatory study moves from a multiple regression baseline to principal component regression to investigate correlated predictors.
+
+```mermaid
+flowchart LR
+    A[44 cities] --> B[Data wrangling]
+    B --> C[OLS baseline]
+    C --> D[Box-Cox and diagnostics]
+    D --> E[PCA]
+    E --> F[Principal component regression]
+```
+
+[Original Portuguese report](7-Documentation-PT-BR.pdf) • [English translated report](8-Documentation%20Translated%20by%20Google.pdf)
 
 ## Objectives
 

@@ -165,16 +165,14 @@ prediction_bc <- predict(
 # Inverse Box-Cox transformation to recover MPG.
 lambda <- lambda_BC_y$lambda
 
-prediction_mpg <- bcPower(
-  prediction_bc,
-  lambda = lambda,
-  inverse = TRUE)
+source("inverse_boxcox.R")
+prediction_mpg <- inverse_boxcox(prediction_bc, lambda)
 
 # Convert US MPG to km/L.
 prediction_km_l <- prediction_mpg * 0.425144
 
 # Final prediction.
-prediction_km_l # 12.07846 
+prediction_km_l # Back-transformed point prediction; not a bias-adjusted mean. 
 
 #===============================================================================
 # Conclusion

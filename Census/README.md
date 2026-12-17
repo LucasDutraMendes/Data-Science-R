@@ -1,6 +1,6 @@
 # Census Dataset - Classification Models
 
-**Status:** Implemented — evaluation refresh pending
+**Status:** Executed and re-evaluated — December 2026
 
 ## Description
 
@@ -83,66 +83,24 @@ Census/
 
 ```
 
-## Historical model evaluation (before preprocessing correction)
+## Reproduced held-out evaluation
 
-The classification models were evaluated on the test dataset using confusion matrices and accuracy.
+All numbered scripts completed in the GitHub Actions run on 17 December 2026. The confusion matrix uses predicted labels as rows and actual labels as columns; positive class is `1`. This avoids reporting precision as recall. Preprocessing fits scaling and applicable imputation on training data only.
 
-### Naive Bayes
+| Model | Accuracy | Balanced accuracy |
+|---|---:|---:|
+| Naive Bayes | 82.90% | 71.41% |
+| Decision Tree | 84.58% | 73.18% |
+| Random Forest | 86.32% | 79.21% |
 
-The Naive Bayes model was trained using the training dataset and evaluated on the test dataset.
+![Held-out classifier comparison](results.svg)
 
-The model achieved an accuracy of approximately **82.9%**.
+See the [recorded workflow job](https://github.com/LucasDutraMendes/Data-Science-R/actions/runs/50140079218/job/154609888929). Figures are rounded from the recorded metrics and are limited to this seeded split, not external or operational validation. The original Census data was restored byte-for-byte from the Python portfolio (Git blob 4c73efb257f1796b9f4c06c2fce6eb22fd3cef77).
 
-### Decision Tree
+## Run locally
 
-A Decision Tree model was trained using the training dataset and evaluated on the test dataset.
-
-The model achieved an accuracy of approximately **84.6%**.
-
-The decision tree was also visualized, and pruning was explored as an additional analysis.
-
-### Random Forest
-
-A Random Forest model was trained using the training dataset with **15 trees**.
-
-The model achieved an accuracy of approximately **85.7%** on the test dataset.
-
-## Model Comparison
-
-| Model | Accuracy |
-|---|---:|
-| Naive Bayes | 82.86% |
-| Decision Tree | 84.58% |
-| Random Forest | 85.67% |
-
-Random Forest achieved the highest accuracy among the evaluated models.
-
-## Key Findings
-
-- All evaluated models achieved accuracy above 80% on the test dataset.
-- Decision Tree outperformed Naive Bayes.
-- Random Forest achieved the highest accuracy among the evaluated models.
-- Decision Tree pruning was explored as an additional analysis.
-
-## Historical conclusion
-
-The analysis demonstrates the use of multiple classification techniques to predict income levels from Census data.
-
-Among the evaluated models, Random Forest provided the best classification performance, achieving approximately **85.7% accuracy** on the test dataset.
-
-The project demonstrates the importance of data preprocessing, model selection, and performance evaluation when building classification models in R.
+Install packages with the root setup script, then run `Rscript run_project.R Census` from the repository root. See [dataset provenance](../DATASETS.md).
 
 ## Author
 
 Lucas Dutra Mendes
-
-
-The metrics above were recorded before the leakage-safe preprocessing revision. Re-run the models before comparing or reporting current performance.
-
-## Restore the missing dataset
-
-The existing `00_Census.csv` is empty. Download the original CSV from [the Python repository](https://github.com/LucasDutraMendes/Data-Science-Python/blob/main/Census/00_census.csv) using its Raw/download option and save it here as `00_Census.csv`. R converts hyphenated column names to dots when reading the file. The source is the author's existing portfolio dataset, not an invented replacement.
-
-## Run locally
-
-Install packages with the root `setup.R`, then from the repository root run `Rscript run_project.R Census`. The scripts retain their sequential exploratory workflow.
