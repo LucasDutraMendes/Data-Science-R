@@ -29,7 +29,7 @@ Rscript run_project.R Advertising
 
 The setup script installs the documented package set into a local renv environment and snapshots resolved versions. Review and commit a validated lockfile separately if desired. A prevalidated lockfile is not supplied. Some visualization packages may require system libraries or an interactive R session.
 
-Run each numbered script in order in the same R session; the project runner establishes the project working directory and shares objects across scripts. Scripts no longer install packages implicitly. The Census dataset is restored from the exact file in the Python portfolio. Automated R checks parse all scripts, verify dataset integrity and run the Census and Credit classification projects. Execution status is available in Actions; no new R metrics are claimed until the runs complete.
+Run each numbered script in order in the same R session; the project runner establishes the project working directory and shares objects across scripts. Scripts no longer install packages implicitly. The Census dataset is restored from the exact file in the Python portfolio. Automated R checks parse all scripts, verify dataset integrity and run the seven projects in separate jobs. Execution status is available in Actions; accuracy-only figures from earlier runs must be distinguished from re-evaluated class-specific metrics.
 
 ## Validation and data scope
 
