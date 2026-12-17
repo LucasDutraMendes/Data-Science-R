@@ -27,6 +27,10 @@ walk <- function(expr) {
 for (file in files) {
   for (expr in parse(file = file)) walk(expr)
 }
+# Optional packages used by modelling and visualization helpers.
+if (args[1] %in% c("Advertising", "Auto-MPG", "Life-Expectancy-Capstone", "Titanic", "Cardiovascular-Disease")) {
+  packages <- c(packages, "huxtable", "tidygraph", "ggraph")
+}
 packages <- sort(unique(packages))
 missing <- setdiff(packages, rownames(installed.packages()))
 message("Installing: ", paste(missing, collapse = ", "))

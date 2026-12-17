@@ -29,11 +29,11 @@ Rscript run_project.R Advertising
 
 The setup script installs the documented package set into a local renv environment and snapshots resolved versions. Review and commit a validated lockfile separately if desired. A prevalidated lockfile is not supplied. Some visualization packages may require system libraries or an interactive R session.
 
-Run each numbered script in order in the same R session; the project runner establishes the project working directory and shares objects across scripts. Scripts no longer install packages implicitly. The Census dataset is restored from the exact file in the Python portfolio. Automated R checks parse all scripts, verify dataset integrity and run the seven projects in separate jobs. Execution status is available in Actions; accuracy-only figures from earlier runs must be distinguished from re-evaluated class-specific metrics.
+Run each numbered script in order in the same R session; the project runner establishes the project working directory and shares objects across scripts. Scripts no longer install packages implicitly. The Census dataset is restored from the exact file in the Python portfolio. Automated R checks parse all scripts, verify dataset integrity and run the seven projects in separate jobs. Execution status and installed package-version artifacts are available in [Actions](https://github.com/LucasDutraMendes/Data-Science-R/actions). The workflow records exact installed versions; a cross-platform validated renv lockfile still needs to be generated.
 
 ## Validation and data scope
 
-Metrics in the original project documentation are historical, not newly reproduced benchmarks. Census and Credit-Data now fit scaling (and credit imputation) using training rows only; their results need rerunning. See [dataset provenance and license status](DATASETS.md) before reuse. The models are educational and not validated for operational health, credit or personal decisions.
+[Census](Census/) and [Credit Data](Credit-Data/) have refreshed held-out classification results from completed GitHub Actions runs, using training-only preprocessing and correctly oriented confusion matrices. The remaining original statistical results are historical until each exploratory workflow is confirmed. See [dataset provenance and license status](DATASETS.md) before reuse. The models are educational and not validated for operational health, credit or personal decisions.
 
 ## Author
 

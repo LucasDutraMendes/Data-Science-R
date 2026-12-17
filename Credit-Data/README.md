@@ -1,6 +1,6 @@
 # Credit Data Dataset - Classification Models
 
-Status Implemented — evaluation refresh pending
+Status Executed and re-evaluated — December 2026
 
 ## Description
 
@@ -42,47 +42,24 @@ Credit-Data/
 └── README.md
 ```
 
-## Historical model evaluation (before preprocessing correction)
+## Reproduced held-out evaluation
 
-### Naive Bayes
+All numbered scripts completed in the GitHub Actions run on 17 December 2026. The confusion matrix uses predicted labels as rows and actual labels as columns; positive class is `1`. This avoids reporting precision as recall. Preprocessing fits scaling and applicable imputation on training data only.
 
-- Accuracy: **91.6%**
+| Model | Accuracy | Balanced accuracy |
+|---|---:|---:|
+| Naive Bayes | 91.60% | 78.06% |
+| Decision Tree | 97.00% | 92.96% |
+| Random Forest | 98.60% | 95.07% |
 
-### Decision Tree
+![Held-out classifier comparison](results.svg)
 
-- Accuracy: **97.0%**
+See the [recorded workflow job](https://github.com/LucasDutraMendes/Data-Science-R/actions/runs/50140079218/job/154609889278). Figures are rounded from the recorded metrics and are limited to this seeded split, not external or operational validation. 
 
-### Random Forest
+## Run locally
 
-- Number of trees: **30**
-- Accuracy: **98.6%**
-
-## Model Comparison
-
-The Random Forest model achieved the highest accuracy, followed by
-the Decision Tree and Naive Bayes models.
-
-## Key Findings
-
-- Naive Bayes achieved an accuracy of **91.6%**.
-- Decision Tree improved the performance to **97.0%**.
-- Random Forest achieved the best result with **98.6%** accuracy.
-
-## Historical conclusion
-
-The classification models achieved strong performance on the test dataset.
-Random Forest provided the best result, reaching an accuracy of **98.6%**.
-
-The results demonstrate that ensemble-based models can provide better
-classification performance for this dataset.
+Install packages with the root setup script, then run `Rscript run_project.R Credit-Data` from the repository root. See [dataset provenance](../DATASETS.md).
 
 ## Author
 
 Lucas Dutra Mendes
-
-
-The metrics above were recorded before the leakage-safe preprocessing revision. Re-run the models before comparing or reporting current performance.
-
-## Run locally
-
-Install packages with the root `setup.R`, then from the repository root run `Rscript run_project.R Credit-Data`. The scripts retain their sequential exploratory workflow.

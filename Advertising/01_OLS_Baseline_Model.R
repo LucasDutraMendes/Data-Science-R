@@ -10,7 +10,7 @@
 # Packages                                      
 #===============================================================================
 
-packages <- c("GGally","PerformanceAnalytics","correlation",
+packages <- c("dplyr", "GGally","PerformanceAnalytics","correlation",
              "see","jtools", "car", "nortest", "lmtest", "olsrr")
 
 installer <- packages[!packages %in% installed.packages()[, "Package"]]
