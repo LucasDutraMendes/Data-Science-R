@@ -17,14 +17,15 @@ Packages <- c("plotly","tidyverse","knitr","kableExtra","fastDummies","rgl","car
 installer <- Packages[!Packages %in% installed.packages()[, "Package"]]
 
 if (length(installer) > 0) {
-  install.packages(installer, dependencies = TRUE)
+  stop("Missing packages: ", paste(installer, collapse = ", "),
+       ". Run setup.R from the repository root.")
 }
 
 invisible(lapply(Packages, library, character.only = TRUE))
 
 #------------------------------------------------------------------------------#
 
-df_cardio_disease <- read.csv("Cardiovascular_Disease.csv")
+df_cardio_disease <- read.csv("00_Cardiovascular_Disease.csv")
 
 summary(df_cardio_disease)
 glimpse(df_cardio_disease)

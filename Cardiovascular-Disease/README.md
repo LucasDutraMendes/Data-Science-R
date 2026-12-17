@@ -97,3 +97,7 @@ The baseline model achieved useful classification performance, but showed substa
 The SMOTE analysis demonstrated the impact of class imbalance and improved identification of the LOW-risk class, although the improvement was not uniform across all classes.
 
 The next stage of the project will investigate SMOTENC as an alternative approach that explicitly accounts for categorical variables during synthetic data generation.
+
+## Run locally
+
+Install packages with the root `setup.R`, then from the repository root run `Rscript run_project.R Cardiovascular-Disease`. The scripts retain their sequential exploratory workflow.

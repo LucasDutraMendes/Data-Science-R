@@ -1,6 +1,6 @@
 # Census Dataset - Classification Models
 
-**Status:** ✅ Completed
+**Status:** Implemented — evaluation refresh pending
 
 ## Description
 
@@ -83,7 +83,7 @@ Census/
 
 ```
 
-## Model Evaluation
+## Historical model evaluation (before preprocessing correction)
 
 The classification models were evaluated on the test dataset using confusion matrices and accuracy.
 
@@ -124,7 +124,7 @@ Random Forest achieved the highest accuracy among the evaluated models.
 - Random Forest achieved the highest accuracy among the evaluated models.
 - Decision Tree pruning was explored as an additional analysis.
 
-## Conclusion
+## Historical conclusion
 
 The analysis demonstrates the use of multiple classification techniques to predict income levels from Census data.
 
@@ -135,3 +135,14 @@ The project demonstrates the importance of data preprocessing, model selection, 
 ## Author
 
 Lucas Dutra Mendes
+
+
+The metrics above were recorded before the leakage-safe preprocessing revision. Re-run the models before comparing or reporting current performance.
+
+## Restore the missing dataset
+
+The existing `00_Census.csv` is empty. Download the original CSV from [the Python repository](https://github.com/LucasDutraMendes/Data-Science-Python/blob/main/Census/00_census.csv) using its Raw/download option and save it here as `00_Census.csv`. R converts hyphenated column names to dots when reading the file. The source is the author's existing portfolio dataset, not an invented replacement.
+
+## Run locally
+
+Install packages with the root `setup.R`, then from the repository root run `Rscript run_project.R Census`. The scripts retain their sequential exploratory workflow.

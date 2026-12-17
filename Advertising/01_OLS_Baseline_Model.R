@@ -16,13 +16,15 @@ packages <- c("GGally","PerformanceAnalytics","correlation",
 installer <- packages[!packages %in% installed.packages()[, "Package"]]
 
 if (length(installer) > 0) {
-  install.packages(installer, dependencies = TRUE)}
+  stop("Missing packages: ", paste(installer, collapse = ", "),
+       ". Run setup.R from the repository root.")
+}
 
 invisible(lapply(packages, library, character.only = TRUE))
 
 #-------------------------------------------------------------------------------
 
-df_advertising <- read.csv("Advertising.csv")
+df_advertising <- read.csv("00_Advertising.csv")
 
 head(df_advertising, n = 5)
 

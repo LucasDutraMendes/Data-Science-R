@@ -1,6 +1,6 @@
 # Credit Data Dataset - Classification Models
 
-Status ✅ Completed
+Status Implemented — evaluation refresh pending
 
 ## Description
 
@@ -42,7 +42,7 @@ Credit-Data/
 └── README.md
 ```
 
-## Model Evaluation
+## Historical model evaluation (before preprocessing correction)
 
 ### Naive Bayes
 
@@ -68,7 +68,7 @@ the Decision Tree and Naive Bayes models.
 - Decision Tree improved the performance to **97.0%**.
 - Random Forest achieved the best result with **98.6%** accuracy.
 
-## Conclusion
+## Historical conclusion
 
 The classification models achieved strong performance on the test dataset.
 Random Forest provided the best result, reaching an accuracy of **98.6%**.
@@ -79,3 +79,10 @@ classification performance for this dataset.
 ## Author
 
 Lucas Dutra Mendes
+
+
+The metrics above were recorded before the leakage-safe preprocessing revision. Re-run the models before comparing or reporting current performance.
+
+## Run locally
+
+Install packages with the root `setup.R`, then from the repository root run `Rscript run_project.R Credit-Data`. The scripts retain their sequential exploratory workflow.

@@ -9,15 +9,12 @@ packs <- c("dplyr","tidyverse","cluster","dendextend","factoextra","fpc",
              "see","ggraph","nortest","car","olsrr","jtools","ggstance",
              "magick","cowplot","beepr","Rcpp","rgl","GGally")
 
-if(sum(as.numeric(!packs %in% installed.packages())) != 0){
-  installer <- packs[!packs %in% installed.packages()]
-  for(i in 1:length(installer)) {
-    install.packages(installer, dependencies = T)
-    break()}
-  sapply(packs, require, character = T) 
-} else {
-  sapply(packs, require, character = T) 
+installer <- packs[!packs %in% rownames(installed.packages())]
+if (length(installer) > 0) {
+  stop("Missing packages: ", paste(installer, collapse = ", "),
+       ". Run setup.R from the repository root.")
 }
+invisible(lapply(packs, library, character.only = TRUE))
 ##################################################################################
 #                                  Dataset                                       #
 ##################################################################################

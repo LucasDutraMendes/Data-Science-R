@@ -15,7 +15,9 @@ packages <- c("dplyr", "caTools")
 installer <- packages[!packages %in% installed.packages()[, "Package"]]
 
 if (length(installer) > 0) {
-  install.packages(installer, dependencies = TRUE)}
+  stop("Missing packages: ", paste(installer, collapse = ", "),
+       ". Run setup.R from the repository root.")
+}
 
 invisible(lapply(packages, library, character.only = TRUE))
 
@@ -23,7 +25,10 @@ invisible(lapply(packages, library, character.only = TRUE))
 # Dataset Loading
 #===============================================================================
 
-base <- read.csv("census.csv")
+if (!file.exists("00_Census.csv") || file.info("00_Census.csv")$size <= 2) {
+  stop("Census data is missing. See Census/README.md for the original dataset link.")
+}
+base <- read.csv("00_Census.csv")
 
 head(base, n = 3)
 
@@ -68,7 +73,7 @@ base$workclass <- factor(
     " Never-worked",
     " ?"
   ),
-  labels = c(1, 2, 3, 4, 5, 6, 7, 2, 8))
+  labels = seq_len(9))
 
 base$education <- factor(
   base$education,
@@ -128,7 +133,7 @@ base$occupation <- factor(
   ),
   labels = c(
     1, 2, 3, 4, 5, 6, 7, 8,
-    9, 10, 11, 12, 13, 14, 7))
+    9, 10, 11, 12, 13, 14, 15))
 
 base$relationship <- factor(
   base$relationship,
@@ -204,7 +209,7 @@ base$native.country <- factor(
     11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
     21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
     31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
-    41, 38))
+    41, 42))
 
 base$income <- factor(
   base$income,
@@ -212,28 +217,20 @@ base$income <- factor(
   labels = c(0, 1))
 
 #===============================================================================
-# Feature Standardization
-#===============================================================================
-
-base[, 1] <- scale(base[, 1])
-base[, 3] <- scale(base[, 3])
-base[, 5] <- scale(base[, 5])
-base[, 11:13] <- scale(base[, 11:13])
-
-#===============================================================================
 # Train/Test Split
 #===============================================================================
 
 set.seed(1)
+split_base <- sample.split(base$income, SplitRatio = 0.85)
+training_base <- subset(base, split_base == TRUE)
+test_base <- subset(base, split_base == FALSE)
 
-split_base <- sample.split(
-  base$income,
-  SplitRatio = 0.85)
-
-training_base <- subset(
-  base,
-  split_base == TRUE)
-
-test_base <- subset(
-  base,
-  split_base == FALSE)
+# Fit scaling on training rows only.
+numeric_columns <- c(1, 3, 5, 11:13)
+for (column in numeric_columns) {
+  center <- mean(training_base[[column]], na.rm = TRUE)
+  spread <- sd(training_base[[column]], na.rm = TRUE)
+  if (!is.finite(spread) || spread == 0) spread <- 1
+  training_base[[column]] <- (training_base[[column]] - center) / spread
+  test_base[[column]] <- (test_base[[column]] - center) / spread
+}
